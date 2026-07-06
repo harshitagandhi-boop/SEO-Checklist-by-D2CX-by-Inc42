@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO + AEO Checklist — D2CX by Inc42</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root {
+  --bg-base:    #0a0a0f;
+  --bg-card:    #141420;
+  --bg-card2:   #1a1a28;
+  --grad-purple: radial-gradient(ellipse at 80% 20%, rgba(100,60,180,0.45) 0%, transparent 60%),
+                 radial-gradient(ellipse at 10% 80%, rgba(60,20,120,0.3) 0%, transparent 55%),
+                 #0a0a0f;
+  --grad-text: linear-gradient(90deg, #f4856a 0%, #d47cc0 50%, #a87dd4 100%);
+  --grad-orange-pink: linear-gradient(90deg, #f4856a 0%, #d47cc0 100%);
+  --grad-purple-only: linear-gradient(90deg, #9b6ddb 0%, #c47dd4 100%);
+  --border-purple: rgba(130,90,210,0.5);
+  --border-orange: rgba(240,120,80,0.6);
+  --border-card:   rgba(255,255,255,0.06);
+  --text-white:  #ffffff;
+  --text-muted:  rgba(255,255,255,0.55);
+  --text-subtle: rgba(255,255,255,0.35);
+  --salmon:   #f4856a;
+  --lavender: #a87dd4;
+  --purple:   #7b5cc4;
+  --green:    #4ade80;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-base);
+  color: var(--text-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--grad-purple);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+/* ── HEADER ── */
+.overline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--salmon);
+  margin-bottom: .75rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: .5rem;
+}
+
+.grad-text {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+/* ── PROGRESS ── */
+.progress-top {
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--salmon), var(--lavender));
+  transition: width .4s cubic-bezier(0.16,1,0.3,1);
+  width: 0%;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+.progress-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+.progress-pct {
+  font-size: 24px;
+  font-weight: 900;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── STAT CARDS ROW ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-top: 2px solid var(--border-purple);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  transition: transform .2s, border-top-color .2s;
+}
+.stat-card:hover { transform: translateY(-3px); border-top-color: var(--salmon); }
+.stat-num {
+  font-size: 22px;
+  font-weight: 900;
+  background: var(--grad-orange-pink);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ── SECTION ── */
+.section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.section:hover { border-color: rgba(255,255,255,0.1); }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background .2s;
+}
+.section-header:hover { background: rgba(255,255,255,0.02); }
+
+.step-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  padding: 3px 8px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.badge-seo {
+  background: rgba(155,109,219,0.15);
+  color: var(--lavender);
+  border: 1px solid rgba(155,109,219,0.3);
+}
+.badge-aeo {
+  background: rgba(244,133,106,0.15);
+  color: var(--salmon);
+  border: 1px solid rgba(244,133,106,0.3);
+}
+.badge-new {
+  background: rgba(74,222,128,0.12);
+  color: var(--green);
+  border: 1px solid rgba(74,222,128,0.25);
+  font-size: 9px;
+  padding: 2px 7px;
+}
+
+.section-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-white);
+}
+
+.section-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mini-bar {
+  width: 60px;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.mini-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--salmon), var(--lavender));
+  transition: width .3s;
+}
+.section-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-subtle);
+  min-width: 32px;
+  text-align: right;
+}
+.chevron {
+  font-size: 12px;
+  color: var(--text-subtle);
+  transition: transform .25s;
+  flex-shrink: 0;
+}
+.chevron.open { transform: rotate(180deg); }
+
+/* ── ITEMS ── */
+.items { display: none; }
+.items.open { display: block; }
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: .75rem 1.25rem;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  transition: background .15s;
+}
+.item:hover { background: rgba(255,255,255,0.02); }
+
+.item input[type=checkbox] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--salmon);
+  border-radius: 4px;
+}
+
+.item-body { flex: 1 }
+.item-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-white);
+  line-height: 1.4;
+  margin-bottom: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.item-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.item.done .item-label { text-decoration: line-through; color: var(--text-subtle); }
+.item.done .item-desc { color: var(--text-subtle); }
+
+/* ── AEO CALLOUT ── */
+.aeo-intro {
+  background: rgba(244,133,106,0.07);
+  border: 1px solid rgba(244,133,106,0.2);
+  border-left: 3px solid var(--salmon);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.aeo-intro p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.aeo-intro strong { color: var(--salmon); }
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2rem 0 1rem;
+}
+.divider-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-subtle);
+  font-family: 'JetBrains Mono', monospace;
+}
+.footer span { color: var(--salmon); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="overline">● D2CX by Inc42 — Founder Resource</div>
+  <h1>SEO + <span class="grad-text">AEO</span> Checklist</h1>
+  <p class="subtitle">The complete search visibility playbook for D2C founders — covering traditional SEO and the new frontier of Answer Engine Optimisation.</p>
+
+  <!-- Progress bar -->
+  <div class="progress-top"><div class="progress-fill" id="pbar"></div></div>
+  <div class="progress-meta">
+    <span class="progress-label" id="plabel">0 of 0 items completed</span>
+    <span class="progress-pct" id="ppct">0%</span>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="stat-done">0</div>
+      <div class="stat-label">Items done</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-remain">0</div>
+      <div class="stat-label">Remaining</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-pct">0%</div>
+      <div class="stat-label">Complete</div>
+    </div>
+  </div>
+
+  <!-- SEO Sections -->
+  <div class="section-divider">
+    <span class="divider-label">SEO — Steps 1–7</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div id="checklist"></div>
+
+  <!-- AEO Intro -->
+  <div class="section-divider">
+    <span class="divider-label">AEO — Step 8</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="aeo-intro">
+    <p><strong>What is AEO?</strong> Answer Engine Optimisation is how you get your brand cited by AI tools like ChatGPT, Perplexity, and Google AI Overviews. Traditional SEO gets you ranked — AEO gets you <strong>mentioned as the answer</strong>. For D2C founders, this is the next unfair advantage.</p>
+  </div>
+
+  <div id="aeo-section"></div>
+
+  <div class="footer">Built for D2C founders by <span>D2CX</span> × Inc42 Media</div>
+
+</div>
+
+<script>
+const seoSections = [
+  {
+    id:"s1", label:"Keyword research", step:"Step 01",
+    items:[
+      {l:"Keyword research",d:"Use Google Search Console, Keyword Planner, and Google Ads data. Identify upper-funnel vs converting phrases. Review competitor sites too."},
+      {l:"Benchmark rankings",d:"Add 20–40 most relevant phrases to a keyword ranking tool (Semrush / SE Ranking) and run a report to set your baseline."},
+      {l:"Identify SEO competitors",d:"Use competitor discovery in your SEO tool to find who's ranking for your key terms."},
+      {l:"Competitor keyword review",d:"What keywords are your competitors ranking for or targeting? Note the gaps."},
+      {l:"Identify high-potential phrases",d:"Find phrases with high impressions sitting on page 2 or bottom of page 1. Cross-reference with paid converting phrases — these are your priority."}
+    ]
+  },
+  {
+    id:"s2", label:"Content gap & strategy", step:"Step 02",
+    items:[
+      {l:"Gap analysis",d:"Review your current content depth vs competitor sites. Identify missing topics based on keyword research."},
+      {l:"Content plan",d:"List new content opportunities from your gap analysis — product pages, category pages, blog articles."},
+      {l:"Schedule content build",d:"Create a realistic month-by-month content calendar and stick to it."}
+    ]
+  },
+  {
+    id:"s3", label:"Onsite optimisation", step:"Step 03",
+    items:[
+      {l:"Match keywords to pages",d:"Map target keywords to relevant site pages using search volume, relevance, and competitiveness."},
+      {l:"Title tags",d:"Update title tag on every page — 2 key phrases + brand name. Keep under 75 characters."},
+      {l:"Meta description tags",d:"Write description tags like ad copy — customer-first, keyword-included, compelling enough to earn the click."},
+      {l:"H1 tags",d:"One H1 per page only. Include your target keyword naturally. It must read well — never keyword stuff it."},
+      {l:"Keyword in content",d:"Ensure the target keyword appears naturally in the body content of each page."},
+      {l:"Internal links",d:"Link relevant pages to each other — e.g. homepage mentions a product, link through to that product page."},
+      {l:"Alt tags on images",d:"Add descriptive alt text to all images. Include keywords naturally — don't stuff them."}
+    ]
+  },
+  {
+    id:"s4", label:"Technical SEO audit", step:"Step 04",
+    items:[
+      {l:"Run full technical audit",d:"Use Semrush or SE Ranking to document all errors and warnings across your site."},
+      {l:"Google Search Console audit",d:"Check for 404 errors, coverage issues, and mobile usability warnings in GSC."},
+      {l:"Fix duplicate title & description tags",d:"Every page needs a unique title and meta description. Duplicates hurt rankings."},
+      {l:"Fix missing / too long / too short title tags",d:"Title tags should be 20–75 characters. Missing ones need to be added immediately."},
+      {l:"Fix missing H1s and duplicate H1s",d:"Every page needs exactly one H1. No more, no less."},
+      {l:"Fix broken internal and external links",d:"Use deadlinkchecker.com to find and fix broken links. Broken links hurt UX and crawlability."},
+      {l:"Fix broken images and 404 errors",d:"Identify broken images and missing pages. Set up 301 redirects for removed pages where possible."},
+      {l:"Fix duplicate content",d:"Identify duplicate pages and add unique content or set canonical tags."},
+      {l:"Ensure HTTPS + correct redirects",d:"Site must be on HTTPS. HTTP version must redirect to HTTPS. No temporary 302 redirects — use 301."},
+      {l:"Sitemap.xml in place",d:"Ensure sitemap.xml exists and includes all relevant pages. Submit to Google Search Console."},
+      {l:"Schema markup",d:"Add structured data (Local Business, Product, Review, Article schema) to relevant pages. Inspect via Search Console and request indexing."},
+      {l:"Review site architecture",d:"Check if site structure is preventing pages from being crawled or indexed."}
+    ]
+  },
+  {
+    id:"s5", label:"User experience", step:"Step 05",
+    items:[
+      {l:"Mobile speed",d:"Use PageSpeed Insights or ThinkWithGoogle. Target under 2 seconds for mobile load time."},
+      {l:"Desktop speed",d:"Use Pingdom or PageSpeed Insights. Target under 3 seconds for desktop."},
+      {l:"Compress large images",d:"Run all product and hero images through compressjpeg.com or similar before uploading."},
+      {l:"Mobile-friendliness test",d:"Run your site through Google's mobile-friendly test. Fix any usability issues flagged."},
+      {l:"Bounce rate review",d:"Flag pages with >45% bounce rate. Improve relevance, content, or page layout to retain visitors."},
+      {l:"CTR of phrases",d:"In Search Console, find phrases with high impressions but low CTR. Rewrite those meta descriptions."}
+    ]
+  },
+  {
+    id:"s6", label:"Offsite / link building", step:"Step 06",
+    items:[
+      {l:"Benchmark domain authority",d:"Check your DA vs key competitors on Moz. Understand the gap you're closing."},
+      {l:"Competitor backlink review",d:"Look at who links to competitors. Identify sites you should also be getting links from."},
+      {l:"Partner and supplier links",d:"Reach out to distributors, stockists, suppliers, and press contacts for backlinks."},
+      {l:"Disavow bad quality links",d:"Run a backlink audit in your SEO tool. Use GSC's Disavow Tool to remove spammy inbound links."},
+      {l:"Keywords in anchor text",d:"Where possible, use keyword-rich anchor text in links. Avoid bare URLs as anchor text."}
+    ]
+  },
+  {
+    id:"s7", label:"Google Business Profile", step:"Step 07",
+    items:[
+      {l:"Add UTM tracking to GBP URL",d:"Append ?utm_source=mybusiness&utm_medium=organic to your website URL in GBP so you can isolate this traffic in GA4."},
+      {l:"Complete your profile fully",d:"Every field filled — name, description, hours, website, phone, categories, amenities."},
+      {l:"Add all relevant categories",d:"Don't just pick one — add every category that accurately describes your business."},
+      {l:"Add high-quality photos",d:"Upload product, team, and brand photos. GBP listings with photos get significantly more clicks."}
+    ]
+  }
+];
+
+const aeoSection = {
+  id:"s8", label:"Answer engine optimisation", step:"Step 08",
+  items:[
+    {l:"Write FAQ sections on key pages",d:"Add a FAQ section on your homepage, product pages, and category pages. Write questions exactly how a customer would ask Google or ChatGPT — e.g. 'What is [product]?' or 'Is [brand] worth it?'"},
+    {l:"Add FAQ schema markup",d:"Implement FAQPage schema on all FAQ sections. This helps AI engines and Google extract your Q&A pairs directly into search results and AI answers."},
+    {l:"Optimise for conversational queries",d:"Rewrite content to answer full questions — not just rank for keywords. Think 'best Indian RTD cocktail brand under ₹300' not just 'RTD cocktail'. AI engines pull complete, direct answers."},
+    {l:"Build your brand as an entity",d:"Ensure your brand name, founders, and products are consistently mentioned across your own site, press mentions, and third-party directories. AI engines use entity recognition — consistent brand data = more citations."},
+    {l:"Get featured in list-style content",d:"AI engines like Perplexity and ChatGPT frequently pull answers from 'best of' and comparison articles. Identify top-ranked listicles in your category and reach out to be included."},
+    {l:"Optimise your About and brand story pages",d:"AI engines use brand narrative content to answer questions like 'who makes [product]'. Your About page should clearly state: what you make, who it's for, what makes it different, where to buy it."},
+    {l:"Add clear, direct answers above the fold",d:"On every key page, put the most important answer in the first 50–100 words. AI tools extract content from the beginning of pages most often — don't bury your core message."},
+    {l:"Structured product descriptions",d:"Write product descriptions that answer questions directly: What is it? Who is it for? What does it taste/feel/do? Where is it made? This structure maps directly to how AI engines surface product content."},
+    {l:"Build a press and mentions profile",d:"Perplexity, Gemini, and ChatGPT heavily weight content from news sites, established blogs, and publications. Aim for at least 3–5 quality press mentions. Send product samples to food/lifestyle journalists and bloggers."},
+    {l:"Monitor AI search visibility",d:"Regularly search for your category and brand name in ChatGPT, Perplexity, and Google AI Overviews. Are you being mentioned? If competitors are and you're not — audit what content they have that you don't."},
+    {l:"Keep content fresh and updated",d:"AI engines and Google both prefer recently updated content. Set a quarterly review of key pages — especially product pages, FAQs, and your About page — to keep them current."}
+  ]
+};
+
+const store = {};
+function getVal(k){return store[k]||false}
+function setVal(k,v){store[k]=v}
+
+function buildSection(sec, container, isAeo){
+  const div = document.createElement('div');
+  div.className = 'section';
+  const badge = isAeo
+    ? `<span class="step-badge badge-aeo">${sec.step}</span><span class="step-badge badge-new">NEW</span>`
+    : `<span class="step-badge badge-seo">${sec.step}</span>`;
+  div.innerHTML = `
+    <div class="section-header" onclick="toggle('${sec.id}')">
+      ${badge}
+      <span class="section-title">${sec.label}</span>
+      <div class="section-progress">
+        <div class="mini-bar"><div class="mini-fill" id="mfill-${sec.id}" style="width:0%"></div></div>
+        <span class="section-count" id="cnt-${sec.id}">0/${sec.items.length}</span>
+      </div>
+      <span class="chevron" id="chev-${sec.id}">▾</span>
+    </div>
+    <div class="items" id="items-${sec.id}">
+      ${sec.items.map((item,i)=>{
+        const checked = getVal(sec.id+'-'+i);
+        return `<div class="item${checked?' done':''}" id="item-${sec.id}-${i}">
+          <input type="checkbox" id="cb-${sec.id}-${i}" ${checked?'checked':''} onchange="check('${sec.id}',${i},this.checked)">
+          <div class="item-body">
+            <label class="item-label" for="cb-${sec.id}-${i}">${item.l}</label>
+            <div class="item-desc">${item.d}</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  container.appendChild(div);
+  updateSection(sec.id, sec.items.length);
+}
+
+function toggle(id){
+  const items = document.getElementById('items-'+id);
+  const chev = document.getElementById('chev-'+id);
+  const open = items.classList.contains('open');
+  items.classList.toggle('open',!open);
+  chev.classList.toggle('open',!open);
+}
+
+function check(secId, idx, val){
+  setVal(secId+'-'+idx, val);
+  const item = document.getElementById('item-'+secId+'-'+idx);
+  item.classList.toggle('done', val);
+  const allSecs = [...seoSections, aeoSection];
+  const sec = allSecs.find(s=>s.id===secId);
+  updateSection(secId, sec.items.length);
+  updateGlobal();
+}
+
+function updateSection(secId, total){
+  const allSecs = [...seoSections, aeoSection];
+  const sec = allSecs.find(s=>s.id===secId);
+  const done = sec.items.filter((_,i)=>getVal(secId+'-'+i)).length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('cnt-'+secId).textContent = done+'/'+total;
+  document.getElementById('mfill-'+secId).style.width = pct+'%';
+}
+
+function updateGlobal(){
+  const allSecs = [...seoSections, aeoSection];
+  let total=0, done=0;
+  allSecs.forEach(sec=>{
+    sec.items.forEach((_,i)=>{
+      total++;
+      if(getVal(sec.id+'-'+i)) done++;
+    });
+  });
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('pbar').style.width = pct+'%';
+  document.getElementById('plabel').textContent = done+' of '+total+' items completed';
+  document.getElementById('ppct').textContent = pct+'%';
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-remain').textContent = total-done;
+  document.getElementById('stat-pct').textContent = pct+'%';
+}
+
+// Build
+const cl = document.getElementById('checklist');
+seoSections.forEach(sec => buildSection(sec, cl, false));
+buildSection(aeoSection, document.getElementById('aeo-section'), true);
+
+// Open AEO by default
+toggle('s8');
+updateGlobal();
+</script>
+</body>
+</html>
